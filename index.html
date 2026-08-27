@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ranjitha Akka 🌸</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon: #6b1e2b;
+    --maroon-deep: #4a1420;
+    --gold: #c9a227;
+    --gold-soft: #e3c774;
+    --cream: #fbf3e7;
+    --rose: #e8c4c4;
+    --ink: #2b1810;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'EB Garamond', serif;
+    background:var(--cream);
+    color:var(--ink);
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+  ::selection{ background:var(--gold-soft); color:var(--maroon-deep); }
+
+  .bg-texture{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(201,162,39,0.07), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(107,30,43,0.06), transparent 45%);
+  }
+
+  .petals{ position:fixed; inset:0; z-index:1; pointer-events:none; overflow:hidden; }
+  .petal{
+    position:absolute; top:-5%; font-size:18px; opacity:0.55;
+    animation:fall linear infinite;
+    color:var(--maroon);
+  }
+  @keyframes fall{
+    0%{ transform:translateY(0) rotate(0deg); opacity:0.6; }
+    100%{ transform:translateY(110vh) rotate(360deg); opacity:0.2; }
+  }
+
+  #reveal{
+    position:fixed; inset:0; z-index:50;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(160deg, var(--maroon-deep), var(--maroon) 60%, #7a2434);
+    transition:opacity 1s ease, visibility 1s ease;
+  }
+  #reveal.hide{ opacity:0; visibility:hidden; pointer-events:none; }
+  .reveal-inner{ text-align:center; color:var(--cream); padding:20px; }
+  .kolam-ring{
+    width:150px; height:150px; margin:0 auto 28px;
+    border:1.5px solid var(--gold-soft);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+    animation:spinSlow 30s linear infinite;
+  }
+  .kolam-ring::before, .kolam-ring::after{
+    content:''; position:absolute; border:1px dashed rgba(227,199,116,0.5); border-radius:50%;
+  }
+  .kolam-ring::before{ inset:14px; }
+  .kolam-ring::after{ inset:28px; }
+  @keyframes spinSlow{ to{ transform:rotate(360deg); } }
+  .kolam-dot{ font-size:34px; }
+  .reveal-inner h1{
+    font-family:'Cormorant Garamond', serif; font-style:italic; font-weight:500;
+    font-size:clamp(28px,5vw,44px); letter-spacing:0.5px; margin-bottom:10px;
+  }
+  .reveal-inner p{ font-size:17px; color:var(--rose); margin-bottom:34px; letter-spacing:0.5px;}
+  .open-btn{
+    font-family:'Marcellus', serif;
+    background:transparent;
+    border:1px solid var(--gold-soft);
+    color:var(--gold-soft);
+    padding:14px 36px;
+    font-size:15px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    cursor:pointer;
+    border-radius:2px;
+    transition:all .4s ease;
+  }
+  .open-btn:hover{ background:var(--gold-soft); color:var(--maroon-deep); }
+
+  nav{
+    position:sticky; top:0; z-index:20;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 5vw;
+    background:rgba(251,243,231,0.9);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(107,30,43,0.15);
+  }
+  .brand{
+    font-family:'Cormorant Garamond', serif; font-style:italic; font-weight:600;
+    font-size:22px; color:var(--maroon);
+  }
+  .brand span{ color:var(--gold); }
+  .nav-links{ display:flex; gap:clamp(10px,2vw,28px); list-style:none; flex-wrap:wrap; }
+  .nav-links button{
+    background:none; border:none; cursor:pointer;
+    font-family:'Marcellus', serif;
+    font-size:13px; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--ink); opacity:0.7;
+    padding:6px 2px; border-bottom:1px solid transparent;
+    transition:all .3s ease;
+  }
+  .nav-links button.active, .nav-links button:hover{
+    opacity:1; color:var(--maroon); border-color:var(--gold);
+  }
+
+  main{ position:relative; z-index:2; }
+  .page{ display:none; min-height:80vh; padding:70px 6vw 100px; animation:fadeUp .8s ease; }
+  .page.active{ display:block; }
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:translateY(0);} }
+
+  .eyebrow{
+    font-family:'Marcellus', serif; letter-spacing:3px; text-transform:uppercase;
+    font-size:12px; color:var(--gold); margin-bottom:14px; display:block;
+  }
+  h2.section-title{
+    font-family:'Cormorant Garamond', serif; font-weight:500;
+    font-size:clamp(32px,5vw,54px); color:var(--maroon); margin-bottom:18px;
+    line-height:1.1;
+  }
+  .lede{ max-width:620px; font-size:19px; line-height:1.7; color:#4a3428; margin-bottom:40px; }
+  .divider{
+    width:70px; height:1px; background:var(--gold); margin:26px 0;
+    position:relative;
+  }
+  .divider::after{
+    content:'✦'; position:absolute; left:30px; top:-9px; color:var(--gold); font-size:14px; background:var(--cream); padding:0 6px;
+  }
+
+  .home-hero{ display:flex; flex-wrap:wrap; gap:50px; align-items:center; }
+  .home-photo{
+    width:min(340px,90vw); height:420px; border-radius:4px;
+    background:linear-gradient(145deg, var(--rose), var(--gold-soft));
+    border:6px solid #fff; box-shadow:0 20px 45px rgba(74,20,32,0.25);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--maroon-deep); font-size:16px;
+    text-align:center; padding:20px; flex-shrink:0;
+  }
+  .home-text{ flex:1; min-width:280px; }
+
+  .cards-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:26px; perspective:1200px;
+  }
+  .card{
+    height:230px; position:relative; cursor:pointer;
+  }
+  .card-inner{
+    position:relative; width:100%; height:100%; text-align:center;
+    transition:transform .7s cubic-bezier(.4,.2,.2,1); transform-style:preserve-3d;
+  }
+  .card.flipped .card-inner{ transform:rotateY(180deg); }
+  .card-face{
+    position:absolute; inset:0; backface-visibility:hidden;
+    border-radius:6px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:20px;
+  }
+  .card-front{
+    background:linear-gradient(155deg,#fff,var(--cream));
+    border:1px solid rgba(107,30,43,0.25);
+  }
+  .card-front .icon{ font-size:34px; margin-bottom:14px; }
+  .card-front .label{ font-family:'Marcellus',serif; letter-spacing:1px; color:var(--maroon); font-size:15px; }
+  .card-front .tap{ font-size:11px; color:var(--gold); letter-spacing:2px; text-transform:uppercase; margin-top:10px; opacity:.7;}
+  .card-back{
+    background:linear-gradient(155deg,var(--maroon),var(--maroon-deep));
+    color:var(--cream); transform:rotateY(180deg);
+    font-family:'Cormorant Garamond',serif; font-style:italic; font-size:16px; line-height:1.5;
+    box-shadow:0 15px 30px rgba(0,0,0,0.25);
+  }
+
+  .gallery-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:16px; margin-bottom:50px;
+  }
+  .photo-slot{
+    aspect-ratio:1/1; border-radius:4px; border:5px solid #fff;
+    background:linear-gradient(160deg,var(--gold-soft),var(--rose));
+    box-shadow:0 10px 25px rgba(74,20,32,0.18);
+    display:flex; align-items:center; justify-content:center;
+    font-size:12px; color:var(--maroon-deep); text-align:center; padding:8px;
+    font-family:'Marcellus',serif;
+  }
+  .music-box{
+    display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+    background:#fff; border:1px solid rgba(107,30,43,0.15);
+    padding:22px 26px; border-radius:8px; margin-bottom:50px;
+  }
+  .music-box button{
+    width:52px; height:52px; border-radius:50%; border:1px solid var(--maroon);
+    background:var(--maroon); color:var(--cream); font-size:20px; cursor:pointer;
+  }
+  .music-note{ font-size:14px; color:#4a3428; }
+  .notes-wrap{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:22px; }
+  .note{
+    background:#fffdf9; padding:24px; border-radius:2px;
+    border-left:3px solid var(--gold);
+    font-family:'Cormorant Garamond',serif; font-style:italic; font-size:18px; line-height:1.6;
+    box-shadow:0 6px 18px rgba(0,0,0,0.05);
+    transform:rotate(var(--r,0deg));
+  }
+  .note:nth-child(2n){ --r:0.6deg; }
+  .note:nth-child(3n){ --r:-0.6deg; }
+
+  .center-page{ max-width:680px; margin:0 auto; text-align:center; }
+  .signature{ margin-top:50px; font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--maroon); font-size:19px; }
+
+  .lamp{
+    width:2px; height:60px; background:linear-gradient(var(--gold),transparent); margin:0 auto 20px;
+    position:relative;
+  }
+  .lamp::after{
+    content:''; position:absolute; left:50%; top:-6px; transform:translateX(-50%);
+    width:14px; height:14px; border-radius:50%; background:radial-gradient(var(--gold-soft),var(--gold));
+    box-shadow:0 0 20px 6px rgba(201,162,39,0.5);
+  }
+
+  .bday-stage{ text-align:center; position:relative; }
+  .bday-title{
+    font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:600;
+    font-size:clamp(38px,7vw,72px); color:var(--maroon);
+  }
+  .confetti-layer{ position:relative; height:0; }
+  .confetti{
+    position:absolute; top:0; font-size:20px; opacity:0;
+    animation:pop 2.4s ease forwards;
+  }
+  @keyframes pop{
+    0%{ opacity:0; transform:translateY(0) scale(0.4) rotate(0deg); }
+    15%{ opacity:1; }
+    100%{ opacity:0; transform:translateY(420px) scale(1) rotate(280deg); }
+  }
+
+  footer{ text-align:center; padding:30px; font-size:12px; color:#8a6b5c; position:relative; z-index:2; }
+
+  @media(max-width:640px){
+    nav{ flex-direction:column; gap:10px; padding:14px 5vw; }
+    .home-hero{ flex-direction:column; }
+  }
+
+  button:focus-visible, .card:focus-visible{ outline:2px solid var(--maroon); outline-offset:3px; }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-texture"></div>
+<div class="petals" id="petals"></div>
+
+<div id="reveal">
+  <div class="reveal-inner">
+    <div class="kolam-ring"><span class="kolam-dot">🌸</span></div>
+    <h1>A little something<br>for you, Ranjitha Akka</h1>
+    <p>ennaium oru aala mathichi, unakaga oru siriya ஆச்சரியம்...</p>
+    <button class="open-btn" id="openBtn">Open your surprise</button>
+  </div>
+</div>
+
+<nav>
+  <div class="brand">for <span>Ranjitha</span> akka</div>
+  <ul class="nav-links">
+    <li><button data-page="home" class="active">Home</button></li>
+    <li><button data-page="cards">Messages</button></li>
+    <li><button data-page="gallery">Memories</button></li>
+    <li><button data-page="thanks">Thanks</button></li>
+    <li><button data-page="wishes">Health Wishes</button></li>
+    <li><button data-page="birthday">Happy Birthday</button></li>
+  </ul>
+</nav>
+
+<main>
+
+  <section class="page active" id="home">
+    <div class="home-hero">
+      <div class="home-photo">
+         <img src="mainphoto.jpeg" style="width:100%;height:100%;object-fit:cover;object-position:top;border-radius:4px;">
+      </div>
+      <div class="home-text">
+        <span class="eyebrow">A small tribute</span>
+        <h2 class="section-title">To big heart<br>Someone Who Means So Much</h2>
+        <p class="lede">
+          Happy Birthday, my sweetest Akka! ❤️🎂
+
+Some people come into our lives and become family, but you became someone truly special to me. ❤️ Your care, kindness, honesty, and the little things you do for me mean so much. From buying things for me to always checking on me, supporting me, and making me feel loved—you have a beautiful place in my heart. 🥹💕
+
+I’m so grateful for our bond. May God bless you with good health, endless happiness, peace, and all the beautiful things you deserve. 🙏❤️
+
+Stay the same loving person always. Love you so much, Akka! 🫂❤️🎂
+
+        </p>
+        <div class="divider"></div>
+        <p class="lede" style="font-style:italic; font-family:'Cormorant Garamond',serif; font-size:20px;">
+          Click through the pages above — there's a little surprise on each one.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="cards">
+    <span class="eyebrow">Tap to reveal</span>
+    <h2 class="section-title">Six little notes</h2>
+    <p class="lede">Click on each card — every one is holding a message for you.</p>
+    <div class="cards-grid" id="cardsGrid"></div>
+  </section>
+
+  <section class="page" id="gallery">
+    <span class="eyebrow">Our memories</span>
+    <h2 class="section-title">Moments with you</h2>
+    
+    <div class="gallery-grid">
+      <div class="photo-slot"><img src="ranjitha1.jpeg" style="width:100%;height:100%;object-fit:cover;object-position:top;border-radius:1px;"></div> <div class="photo-slot"><img src="ranjitha2.jpeg" style="width:100%;height:100%;object-fit:cover;"></div> <div class="photo-slot"><img src="ranjitha3.jpeg" style="width:100%;height:100%;object-fit:cover;"></div> <div class="photo-slot"><img src="ranjitha4.jpeg" style="width:100%;height:100%;object-fit:cover;object-fit:cover;object-position:top;border-radius:1px;"></div>
+    </div>
+
+    <div class="music-box">
+      <button id="musicBtn" aria-label="Play music">▶</button>
+      <div class="music-note">
+        <div style="font-family:'Marcellus',serif; color:var(--maroon);">Her favourite song</div>
+        
+      </div>
+      <audio id="bgAudio" loop src="easan.mp3"></audio>
+    </div>
+
+    <div class="notes-wrap">
+      <div class="note">"I still remember the day you first cooked for all of us — it felt like home."</div>
+      <div class="note">"The way you take care of my brother, even on his hardest days — I notice it, always."</div>
+      <div class="note">"You make amma laugh more than anyone else can. That means everything to me."</div>
+    </div>
+  </section>
+
+  <section class="page" id=
+  "thanks">
+    <div class="center-page">
+      <div class="lamp"></div>
+      <span class="eyebrow">With gratitude</span>
+      <h2 class="section-title">Thank you, akka</h2>
+      <p class="lede" style="margin:0 auto 20px;">
+        Thank you for coming into our lives and giving us so much love and care. ❤️
+        Thank you for taking care of my brother, for caring for my Amma and Appa, and for all the little things you do for our family. I will never forget how you made Amma and Appa’s anniversary special by bringing a cake and celebrating it with us. 🎂❤️
+        Thank you for all the things you have given me without me even asking—palm products, slippers, nuts, berries, dresses, and so many little surprises. Every gift carries your love, and I truly cherish them. 🥹💕
+        And a very special thank you for the laptop. That is something I will never forget in my life. It was not just a gift; it showed me how big your heart is and how much you think about my future. 💻❤️
+        Thank you for having such a kind heart and for always thinking about doing something good for others. I may not say it often, but I am truly grateful for everything you have done for me and my family. 🫂❤️</p>
+      <p class="signature">— with love, always</p>
+    </div>
+  </section>
+
+  <section class="page" id="wishes">
+    <div class="center-page">
+      <span class="eyebrow">A prayer for you</span>
+      <h2 class="section-title">Wishing you strength<br>&amp; a full recovery</h2>
+      <p class="lede" style="margin:0 auto 20px;">
+        My biggest wish for you is good health, peace, and a life filled with happiness. ❤️🙏
+
+Whatever you are going through now, I truly pray that everything gets better soon and that you recover completely with renewed strength. 🌷
+
+Please always take care of yourself, stay strong, and remember that you are deeply loved and cared for by all of us. 🫂❤️
+</p>
+      </div>
+  </section>
+
+  <section class="page" id="birthday">
+    <div class="bday-stage">
+      <span class="eyebrow">The main event</span>
+      <h2 class="bday-title">Happy Birthday,<br>Ranjitha! 🎂</h2>
+      <p class="lede" style="margin:20px auto 0; text-align:center;">
+        May this year bring you the same warmth, care and love that you give
+        everyone else, right back to you — and good health above all.
+      </p>
+      <div class="confetti-layer" id="confettiLayer"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>made with love for Ranjitha akka's birthday 🌸</footer>
+
+<script>
+  document.getElementById('openBtn').addEventListener('click', function(){
+    document.getElementById('reveal').classList.add('hide');
+    launchConfetti();
+  });
+
+  const navButtons = document.querySelectorAll('.nav-links button');
+  const pages = document.querySelectorAll('.page');
+  navButtons.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      navButtons.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      pages.forEach(p=>p.classList.remove('active'));
+      document.getElementById(btn.dataset.page).classList.add('active');
+      if(btn.dataset.page === 'birthday'){ launchConfetti(); }
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  });
+
+    const cardMessages = [
+    {icon:'💌', label:'Why you matter', text:'"You came into my life as my Akka, but slowly became someone I can look up to, trust, and learn from. ❤️I may not always say it, but having you in my life is truly a blessing."'},
+    {icon:'👨‍👩‍👧', label:'For my brother', text:'"The way you care for my brother, stand beside him, and support him through everything is truly special. ❤️ Just like you have always supported him till now, please continue to stand by him and be his strength forever. ❤️🙏"'},
+    {icon:'🏡', label:'For amma', text:'"The way you care for my Amma and make her feel happy through the little things you do is truly beautiful. ❤️ You often do things for her that we never expect, and your genuine care brings so much happiness to her. 🥹"'},
+    {icon:'🏡', label:'For appa', text:'"The way you care for my Appa and remember even the smallest things he likes means so much to all of us. ❤️ When you buy something special for him, he becomes so happy—and he keeps telling us, “Ranjitha, buy this for me!” 😄❤️"'},
+    {icon:'💪', label:'Your strength', text:'"You are truly a strong and brave woman, and your courage to face everything inspires me so much. ❤️ The way you put in effort, handle challenges, and keep going without giving up is something I deeply admire. 💪✨"'},
+    {icon:'🌸', label:'A memory', text:'"Our Kerala trip is one of those memories I will always keep close to my heart. ❤️🌴 I enjoyed every little moment of that trip so much, and being together made it even more special. 🥹✨"'},
+    {icon:'🎁', label:'What I wish for you', text:'"My biggest wish for you is to always have good health, endless happiness, and peace in your life. ❤️🙏 May you always be surrounded by love and stay happy with Mama and Rathi, creating many beautiful memories together. 🥰"'},
+  ];
+  const grid = document.getElementById('cardsGrid');
+  cardMessages.forEach((c,i)=>{
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.tabIndex = 0;
+    card.innerHTML = `
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="icon">${c.icon}</div>
+          <div class="label">${c.label}</div>
+          <div class="tap">tap to open</div>
+        </div>
+        <div class="card-face card-back">${c.text}</div>
+      </div>`;
+    card.addEventListener('click', ()=>card.classList.toggle('flipped'));
+    card.addEventListener('keypress', (e)=>{ if(e.key==='Enter') card.classList.toggle('flipped'); });
+    grid.appendChild(card);
+  });
+
+  const musicBtn = document.getElementById('musicBtn');
+  const audio = document.getElementById('bgAudio');
+  musicBtn.addEventListener('click', ()=>{
+    if(!audio.src){ alert('Add your mp3 file path to the audio tag in the code first 🙂'); return; }
+    if(audio.paused){ audio.play(); musicBtn.textContent='⏸'; }
+    else{ audio.pause(); musicBtn.textContent='▶'; }
+  });
+
+  const petalLayer = document.getElementById('petals');
+  const petalChars = ['🌸','✦','🌼'];
+  for(let i=0;i<18;i++){
+    const p = document.createElement('div');
+    p.className='petal';
+    p.textContent = petalChars[Math.floor(Math.random()*petalChars.length)];
+    p.style.left = Math.random()*100+'vw';
+    p.style.animationDuration = (10+Math.random()*12)+'s';
+    p.style.animationDelay = (Math.random()*10)+'s';
+    p.style.fontSize = (12+Math.random()*14)+'px';
+    petalLayer.appendChild(p);
+  }
+
+  function launchConfetti(){
+    const layer = document.getElementById('confettiLayer');
+    const emojis = ['🎉','🌸','✨','🎈','🌼'];
+    for(let i=0;i<26;i++){
+      const c = document.createElement('div');
+      c.className='confetti';
+      c.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      c.style.left = Math.random()*100+'%';
+      c.style.animationDelay = (Math.random()*0.6)+'s';
+      layer.appendChild(c);
+      setTimeout(()=>c.remove(), 3000);
+    }
+  }
+</script>
+
+</body>
+</html>
